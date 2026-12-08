@@ -33,7 +33,6 @@
     { bank: 'BRI', number: '002100012345678' },
     { bank: 'Mandiri', number: '1300001234567' }
   ];
-  const DEMO_ACCOUNT = { name: 'Rina', email: 'rina@bloom.com', password: '12345678' };
 
   // ------- STATE -------
   const PRODUCTS = loadProducts();
@@ -70,7 +69,7 @@
     return local.replace(/\b[a-z]/g, char => char.toUpperCase());
   }
   function displayName() {
-    return user.name || nameFromEmail(user.email) || 'Rina';
+    return user.name || nameFromEmail(user.email) || 'Tamu';
   }
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
@@ -929,7 +928,7 @@
   }
 
   function signInAccount(account, message) {
-    const name = account.name || nameFromEmail(account.email) || 'Rina';
+    const name = account.name || nameFromEmail(account.email) || 'Tamu';
     user = { name, email: account.email, avatar: account.avatar || '' };
     editingProfile = false;
     saveUser(user);
@@ -969,16 +968,6 @@
 
     let account = findAccount(email);
 
-    // Akun demo tetap bisa dipakai untuk mencoba alur tanpa mendaftar.
-    if (!account && email.toLowerCase() === DEMO_ACCOUNT.email && password === DEMO_ACCOUNT.password) {
-      account = upsertAccount({
-        name: DEMO_ACCOUNT.name,
-        email: DEMO_ACCOUNT.email,
-        passHash: await hashPassword(DEMO_ACCOUNT.password),
-        provider: 'email'
-      });
-    }
-
     if (!account) {
       showToast('Akun belum terdaftar. Klik Daftar untuk membuat akun baru.');
       return;
@@ -994,7 +983,7 @@
       return;
     }
 
-    const name = typedName || account.name || nameFromEmail(email) || 'Rina';
+    const name = typedName || account.name || nameFromEmail(email) || 'Tamu';
     account = upsertAccount({ ...account, name, passHash: account.passHash || hash });
     signInAccount(account, `Berhasil masuk. Selamat datang, ${name}!`);
   }

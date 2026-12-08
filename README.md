@@ -15,7 +15,7 @@ Website pemesanan buket bunga yang dibangun dari desain Figma 8 layar. Proyek in
 `#/splash` → `#/onboarding` → `#/login` ⇄ `#/register` → `#/home` → `#/detail` → `#/cart` → `#/checkout` → `#/success` → `#/track`
 
 - Login memakai nama panggilan (opsional), email, dan foto profil (opsional). Foto profil bisa dipilih atau diganti dari halaman profil; jika kosong, tampil ikon pengguna. Nama panggilan dipakai untuk sapaan beranda, nama penerima di checkout, dan pesan di halaman pesanan. Jika nama dikosongkan, nama diambil otomatis dari email.
-- **Daftar** membuat akun baru (nama, email, kata sandi minimal 6 karakter, dan persetujuan syarat). Email yang sama tidak bisa didaftarkan dua kali. Akun demo `rina@bloom.com` / `12345678` tetap tersedia untuk mencoba alur tanpa mendaftar.
+- **Daftar** membuat akun baru (nama, email, kata sandi minimal 6 karakter, dan persetujuan syarat). Email yang sama tidak bisa didaftarkan dua kali. Daftarkan akun sendiri lewat halaman **Daftar** untuk mulai memesan.
 - **Lanjut dengan Google** membuka jendela akun Google. Pilih akun Google yang pernah dipakai atau masukkan nama dan email Google baru. Login Google disimulasikan di browser karena situs statis tidak memakai server OAuth.
 - Kata sandi disimpan sebagai hash di `localStorage`, bukan teks asli.
 - Pilih buket dari beranda, cari, filter kategori, atau tandai favorit.

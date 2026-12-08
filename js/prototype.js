@@ -321,7 +321,7 @@
       renderProducts();
       showToast('Menampilkan semua buket.');
     });
-    $('#btnAvatar').addEventListener('click', () => showToast('Profil Rina (simulasi).'));
+    $('#btnAvatar').addEventListener('click', () => showToast('Profil (simulasi).'));
 
     $('#productGrid').addEventListener('click', event => {
       const favButton = event.target.closest('[data-fav]');

@@ -75,7 +75,7 @@ const DEFAULT_ADDRESSES = [
   {
     id: 'addr-rumah',
     label: 'Rumah',
-    name: 'Rina Amelia',
+    name: 'Penerima',
     phone: '0812-3456-7890',
     street: 'Jl. Melati No. 12',
     city: 'Bogor Tengah',
@@ -86,7 +86,7 @@ const DEFAULT_ADDRESSES = [
   {
     id: 'addr-kantor',
     label: 'Kantor',
-    name: 'Rina Amelia',
+    name: 'Penerima',
     phone: '0812-3456-7890',
     street: 'Jl. Pajajaran No. 88, Ruko 3',
     city: 'Bogor Timur',
