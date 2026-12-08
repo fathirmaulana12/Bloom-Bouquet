@@ -1,0 +1,394 @@
+/* ==========================================
+   BLOOM BOUQUET STUDIO - App shell (rewrite)
+   Loaded after style.css; only used by index.html
+   Layout: viewport-locked, only screen content scrolls.
+   ========================================== */
+
+:root{
+  --app-max:1400px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html.app-mode{
+  height:100%;
+  background:var(--bg);
+  scroll-behavior:smooth;
+}
+body.app-body{
+  margin:0;
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;               /* the page never scrolls */
+  background:
+    radial-gradient(900px 520px at 8% -10%, rgba(242,184,75,.16), transparent 60%),
+    radial-gradient(760px 480px at 100% 4%, rgba(217,119,87,.13), transparent 55%),
+    linear-gradient(180deg,#FBF4ED 0%,#FAF3EC 46%,#F8EFE7 100%);
+  color:var(--text);
+}
+body.app-body a{color:inherit;text-decoration:none}
+body.app-body button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+.skip-link{
+  position:fixed;top:-60px;left:16px;z-index:600;
+  padding:10px 16px;border-radius:10px;
+  background:var(--text);color:#fff;font-size:.82rem;font-weight:700;
+  transition:top .2s ease;
+}
+.skip-link:focus{top:12px}
+
+/* ============ SITE HEADER ============ */
+.app-header{
+  position:relative;z-index:200;
+  flex:0 0 auto;
+  background:rgba(250,243,236,.9);
+  border-bottom:1px solid rgba(236,221,209,.8);
+  backdrop-filter:blur(16px);
+}
+.app-header-inner{
+  max-width:var(--app-max);margin:0 auto;
+  padding:13px 28px;
+  display:flex;align-items:center;gap:22px;
+}
+.app-brand{display:flex;align-items:center;gap:11px;margin-right:auto;min-width:0}
+.app-brand-logo{width:42px;height:42px;object-fit:contain;flex-shrink:0}
+.app-brand-text{display:flex;flex-direction:column;line-height:1.08;min-width:0}
+.app-brand-text strong{font-size:1rem;font-weight:800;letter-spacing:-.015em;white-space:nowrap}
+.app-brand-text em{
+  font-style:normal;font-size:.63rem;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--terracotta);margin-top:3px;
+}
+.app-nav{display:flex;align-items:center;gap:4px}
+.app-nav a{
+  position:relative;
+  padding:9px 13px;border-radius:11px;
+  font-size:.83rem;font-weight:600;color:#6F625B;
+  transition:background .18s ease,color .18s ease;
+  white-space:nowrap;
+}
+.app-nav a:hover{background:#F4E7DD;color:var(--text)}
+.app-nav a.active{background:var(--terracotta-soft);color:var(--terracotta);font-weight:700}
+.app-nav-badge{
+  display:none;min-width:17px;height:17px;padding:0 4px;
+  border-radius:999px;background:var(--terracotta);color:#fff;
+  font-size:.56rem;font-weight:800;line-height:17px;text-align:center;
+  margin-left:4px;vertical-align:1px;
+}
+.app-nav-badge.show{display:inline-block}
+.app-header-cart{
+  position:relative;display:none;
+  width:42px;height:42px;border-radius:13px;
+  background:#fff;border:1px solid #ECDDD2;
+  align-items:center;justify-content:center;color:var(--text);
+}
+.app-header-cart .app-nav-badge{position:absolute;top:-5px;right:-5px;margin:0;border:2px solid #FAF3EC}
+.app-header-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 19px;border-radius:12px;
+  background:var(--terracotta);color:#fff !important;
+  font-size:.83rem;font-weight:700;
+  box-shadow:0 8px 20px rgba(217,119,87,.24);
+  transition:background .2s ease,transform .2s ease;white-space:nowrap;
+}
+.app-header-cta:hover{background:var(--terracotta-dark);transform:translateY(-1px)}
+
+/* ============ LAYOUT ============ */
+.app-layout{
+  flex:1 1 auto;
+  min-height:0;                   /* lets children scroll instead of the page */
+  width:100%;
+  display:flex;
+}
+
+/* ============ ASIDE (removed) ============ */
+/* The marketing side panel is gone: the store now fills the whole window. */
+
+/* ============ STAGE / FRAME ============ */
+/* The store fills the full browser viewport (no phone mock-up). */
+.app-stage{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+}
+.app-frame{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:0;
+  display:flex;flex-direction:column;
+  background:#FFF9F5;
+  border:0;
+  border-radius:0;
+  overflow:hidden;
+  outline:none;
+}
+.app-frame:focus-visible{outline:2px solid rgba(217,119,87,.4);outline-offset:-2px}
+
+/* ============ SCREENS ============ */
+.app-screen{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;
+  -ms-overflow-style:none;scrollbar-width:none;
+  background:#FFF9F5;
+  outline:none;
+  overscroll-behavior:contain;
+}
+.app-screen::-webkit-scrollbar{display:none}
+.app-screen.active{display:flex;animation:appScreenIn .3s cubic-bezier(.22,.61,.36,1)}
+@keyframes appScreenIn{
+  from{opacity:0;transform:translateY(12px) scale(.994)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .app-screen.active{animation:none}
+  html.app-mode{scroll-behavior:auto}
+}
+
+/* top padding tuned for a frame without a phone notch */
+.app-screen.screen-splash{padding:52px 30px 30px;align-items:center;justify-content:space-between}
+.app-screen.screen-onboarding{padding:30px 24px 26px}
+.app-screen.screen-login{padding:36px 24px 28px}
+.app-screen.screen-register{padding:32px 24px 28px}
+.app-screen.screen-home{padding:0;overflow:hidden}
+
+/* Home: one inner scroller + a pinned bottom nav */
+.home-scroll{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  overflow-y:auto;overflow-x:hidden;
+  padding:28px 20px 24px;
+  -ms-overflow-style:none;scrollbar-width:none;
+  overscroll-behavior:contain;
+}
+.home-scroll::-webkit-scrollbar{display:none}
+
+/* The nav is a flex child, so it can never scroll with the content. */
+.app-screen .bottom-nav{
+  position:relative;
+  left:auto;right:auto;bottom:auto;
+  flex:0 0 auto;
+  width:100%;
+  z-index:20;
+}
+
+.app-screen.screen-cart{padding:28px 20px 24px}
+.app-screen.screen-checkout{padding:28px 20px 20px;overflow:hidden}
+.app-screen.screen-success{padding:30px 20px 24px}
+.app-screen.screen-track{padding:28px 20px 20px;overflow:hidden}
+.app-screen .detail-topbar{top:18px}
+
+/* Splash */
+.app-screen .splash-brand{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:1.95rem;font-weight:600;letter-spacing:.01em;
+  text-transform:none;color:#2E2522;margin-bottom:8px;
+}
+.app-screen .splash-brand span{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.66rem;letter-spacing:.34em;font-weight:800;margin-top:8px;
+}
+.app-screen .splash-tagline{font-size:.82rem;max-width:240px}
+.app-screen .splash-start{padding:15px;border-radius:15px;font-size:.9rem}
+
+/* Home */
+.app-screen .home-top h2{font-size:1.55rem}
+.app-screen .product-card{box-shadow:0 1px 0 rgba(85,50,35,.02)}
+
+/* Detail */
+.app-screen .detail-media{height:330px}
+.app-screen .detail-body{padding-bottom:28px}
+.app-screen .detail-footer{
+  position:sticky;bottom:0;
+  background:linear-gradient(180deg,rgba(255,249,245,0),#FFF9F5 26%);
+}
+
+/* Cart */
+.cart-empty .btn-main{width:auto;margin:14px auto 0;padding:11px 20px;font-size:.8rem;border-radius:12px}
+.cart-empty-icon{
+  width:58px;height:58px;border-radius:18px;margin:0 auto 12px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--peach-soft);color:var(--terracotta);
+}
+#discountRow{display:none}
+#coDiscountRow{display:none}
+
+/* Checkout */
+.app-screen .co-section{margin-bottom:16px}
+.app-screen.screen-checkout .cart-bottom{padding-top:12px;background:#FFF9F5}
+
+/* Success */
+.app-screen .success-actions{margin-top:auto}
+
+/* Toast lives inside the phone frame, above the nav */
+.app-frame .toast{
+  position:absolute;left:50%;bottom:92px;z-index:400;
+  max-width:calc(100% - 40px);
+}
+
+/* ============ FOOTER ============ */
+.app-footer{
+  flex:0 0 auto;
+  border-top:1px solid #ECDDD2;
+  background:rgba(255,248,242,.75);
+}
+.app-footer-inner{
+  max-width:var(--app-max);margin:0 auto;padding:22px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.app-footer .footer-left{display:flex;align-items:center;gap:13px}
+.app-footer .footer-logo{width:40px;height:40px;object-fit:contain}
+.app-footer .footer-name{font-size:.88rem;font-weight:800}
+.app-footer .footer-copy{font-size:.73rem;color:var(--text-muted);margin-top:1px}
+.app-footer .footer-right{display:flex;align-items:center;gap:16px;font-size:.75rem;color:var(--text-muted);flex-wrap:wrap}
+.app-footer .footer-right a{font-weight:600;transition:color .2s ease}
+.app-footer .footer-right a:hover{color:var(--terracotta)}
+.app-footer .footer-dot{color:#C9B8AE}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1080px){
+  .app-header-inner{gap:14px}
+  .app-nav a{padding:9px 10px;font-size:.8rem}
+}
+
+@media (max-width: 900px){
+  .app-header-inner{padding:10px 16px;gap:12px}
+  .app-brand-logo{width:38px;height:38px}
+  .app-brand-text strong{font-size:.93rem}
+  .app-brand-text em{font-size:.56rem;letter-spacing:.18em}
+  .app-nav,.app-header-cta,.app-footer{display:none}
+  .app-header-cart{display:inline-flex}
+  .app-layout{display:flex;padding:0;max-width:none}
+  .app-stage{display:block;height:100%;width:100%}
+}
+
+@media (max-width: 420px){
+  .app-header-inner{padding:9px 14px}
+  .app-brand-text strong{font-size:.88rem}
+  .app-brand-text em{font-size:.52rem}
+  .app-brand-logo{width:35px;height:35px}
+  .app-screen.screen-home{padding:0}
+  .home-scroll{padding:24px 16px 20px}
+  .app-screen.screen-cart{padding:24px 16px 20px}
+  .app-screen.screen-checkout{padding:24px 16px 18px}
+  .app-screen.screen-login{padding:30px 20px 24px}
+  .app-screen.screen-register{padding:26px 20px 24px}
+  .app-screen.screen-success{padding:26px 16px 20px}
+  .app-screen.screen-track{padding:24px 16px 18px}
+  .app-screen .promo-visual{width:96px;height:112px}
+  .app-screen .promo-copy h3{font-size:1.16rem}
+}
+
+/* ============ DESKTOP: STORE FILLS THE PAGE ============ */
+@media (min-width: 901px){
+  .app-header-inner{padding:14px 36px}
+  .app-footer-inner{padding:20px 36px}
+
+  /* ---------- HOME ---------- */
+  .app-screen.screen-home{padding:0}
+  .home-scroll{
+    padding:clamp(24px,3.2vh,42px) max(36px, calc((100% - 1240px) / 2)) 118px;
+  }
+  .home-top{margin-bottom:22px}
+  .home-hello{font-size:.86rem}
+  .home-top h2{font-size:2.15rem}
+  .avatar-btn{width:46px;height:46px;border-radius:15px}
+  .avatar-btn img,.avatar-btn .avatar-fallback{border-radius:13px}
+  .track-shortcut{width:42px;height:42px;border-radius:13px}
+  .search-bar{height:52px;max-width:560px;margin-bottom:22px;padding:0 18px}
+  .search-bar input{font-size:.9rem}
+  .promo-banner{padding:26px 30px;margin-bottom:30px;border-radius:26px}
+  .promo-copy h3{font-size:2.05rem}
+  .promo-copy p{font-size:.86rem;max-width:340px;margin-bottom:16px}
+  .promo-tag{font-size:.66rem;padding:6px 12px}
+  .btn-promo{padding:11px 20px;font-size:.8rem;border-radius:12px}
+  .promo-visual{width:min(32%, 340px);height:180px}
+  .section-block{margin-bottom:28px}
+  .section-block-head{margin-bottom:14px}
+  .section-block-head h3{font-size:1.15rem}
+  .category-chips{gap:10px}
+  .chip{font-size:.8rem;padding:10px 17px;border-radius:13px}
+  .product-grid{grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));gap:20px}
+  .product-body{padding:14px}
+  .product-cat{font-size:.62rem}
+  .product-name{font-size:.95rem}
+  .product-rating{font-size:.7rem;margin-bottom:10px}
+  .product-price{font-size:1rem}
+  .btn-add-mini{width:36px;height:36px;border-radius:11px}
+
+  /* Floating pill nav so it never stretches across the whole width. */
+  .app-screen .bottom-nav{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    width:min(540px, calc(100% - 40px));height:64px;
+    padding:6px 10px;
+    border:1px solid #EFE3DA;border-radius:999px;
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+    box-shadow:0 18px 40px rgba(85,50,35,.16);
+  }
+  .app-screen .bnav-item{font-size:.64rem;padding:6px 10px}
+
+  /* ---------- CART ---------- */
+  .app-screen.screen-cart{
+    padding:clamp(24px,3.4vh,42px) max(32px, calc((100% - 940px) / 2)) 30px;
+    overflow-y:auto;
+  }
+  .screen-cart .cart-items{gap:14px}
+  .app-screen .cart-bottom .btn-main{width:100%;max-width:420px;margin:0 auto}
+
+  /* ---------- CHECKOUT ---------- */
+  .app-screen.screen-checkout{
+    padding:clamp(20px,2.8vh,36px) max(32px, calc((100% - 880px) / 2)) 24px;
+  }
+
+  /* ---------- SUCCESS ---------- */
+  .app-screen.screen-success{
+    padding:clamp(24px,4vh,56px) 24px 32px;
+    align-items:center;justify-content:flex-start;
+  }
+  .app-screen.screen-success > *{width:min(560px, 100%)}
+  .screen-success .success-top{margin-top:auto}
+  .screen-success .success-actions{margin-top:22px;margin-bottom:auto}
+
+  /* ---------- TRACK ---------- */
+  .app-screen.screen-track{
+    padding:clamp(20px,2.6vh,34px) max(32px, calc((100% - 920px) / 2)) 20px;
+  }
+  .screen-track .track-scroll{width:100%}
+
+  /* ---------- DETAIL: image left, info right ---------- */
+  .app-screen.screen-detail{flex-direction:row;overflow:hidden}
+  .screen-detail .detail-media{flex:1 1 48%;height:100%;min-height:0}
+  .screen-detail .detail-img{height:100%;object-fit:cover}
+  .screen-detail .detail-topbar{top:30px;left:32px;right:32px}
+  .screen-detail .detail-photo-dots{bottom:32px}
+  .screen-detail .detail-body{
+    flex:1 1 52%;margin-top:0;border-radius:0;overflow-y:auto;
+    padding:clamp(40px,6vh,72px) max(36px, 6vw) 36px;
+    display:flex;flex-direction:column;
+  }
+  .screen-detail .detail-handle{display:none}
+  .screen-detail .detail-title-row h2{font-size:2rem}
+  .screen-detail .detail-desc{max-width:520px;font-size:.92rem}
+  .screen-detail .detail-footer{background:none;padding-top:26px}
+  .screen-detail .detail-footer .btn-add-cart{max-width:360px}
+
+  /* ---------- LOGIN / REGISTER ---------- */
+  .app-screen.screen-login,.app-screen.screen-register{
+    align-items:center;
+    padding:clamp(28px,6vh,64px) 24px 40px;
+  }
+  .screen-login > *,.screen-register > *{width:min(440px, 100%)}
+  .screen-login .login-register,.screen-register .login-register{text-align:center}
+
+  /* ---------- ONBOARDING ---------- */
+  .app-screen.screen-onboarding{
+    padding:34px max(24px, calc((100% - 620px) / 2)) 32px;
+  }
+  .screen-onboarding .onboard-visual{width:100%;max-width:520px;margin:8px auto 18px}
+  .screen-onboarding .onboard-img{height:260px}
+}

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="id" class="app-mode">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bloom Bouquet Studio - Toko buket bunga online. Pesan buket cantik untuk setiap momen spesial, diantar hari ini juga.">
+  <meta name="theme-color" content="#FAF3EC">
+  <title>Bloom Bouquet Studio - Buket Bunga untuk Setiap Momen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/app.css?v=16">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#appFrame">Lewati ke aplikasi</a>
+
+  <header class="app-header">
+    <div class="app-header-inner">
+      <a class="app-brand" href="#/home" aria-label="Bloom Bouquet Studio - Beranda">
+        <img src="assets/logo.png" alt="" class="app-brand-logo">
+        <span class="app-brand-text">
+          <strong>Bloom Bouquet</strong>
+          <em>Studio</em>
+        </span>
+      </a>
+
+      <nav class="app-nav" aria-label="Navigasi utama">
+        <a href="#/home" data-nav-route="home">Beranda</a>
+        <a href="#/cart" data-nav-route="cart">
+          Keranjang
+          <span class="app-nav-badge" data-cart-badge>0</span>
+        </a>
+        <a href="prototype.html">Lihat desain</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+
+      <a class="app-header-cart" href="#/cart" aria-label="Buka keranjang">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-13z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
+        <span class="app-nav-badge" data-cart-badge>0</span>
+      </a>
+
+      <a class="app-header-cta" href="#/home">Pesan sekarang</a>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <section class="app-stage">
+      <div class="app-frame" id="appFrame" tabindex="-1">
+
+        <!-- ============ 1. SPLASH ============ -->
+        <section class="app-screen screen-splash active" id="screen-splash" data-route="splash">
+          <div class="splash-decor splash-decor-a"></div>
+          <div class="splash-decor splash-decor-b"></div>
+          <div class="splash-content">
+            <div class="splash-logo-wrap">
+              <img src="assets/logo.png" alt="Bloom Bouquet Studio" class="splash-logo">
+            </div>
+            <p class="splash-brand">Bloom Bouquet <span>Studio</span></p>
+            <p class="splash-tagline">Buket cantik untuk setiap momen istimewa</p>
+            <div class="splash-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <button class="splash-start" id="btnStart">Mulai</button>
+        </section>
+
+        <!-- ============ 2. ONBOARDING ============ -->
+        <section class="app-screen screen-onboarding" id="screen-onboarding" data-route="onboarding" aria-hidden="true">
+          <div class="onboard-top">
+            <span class="onboard-step">1 / 3</span>
+            <button class="btn-text" id="btnSkip">Lewati</button>
+          </div>
+          <div class="onboard-visual">
+            <div class="onboard-illust">
+              <img src="assets/flowers/lily.jpg" alt="Buket bunga cantik" class="onboard-img">
+              <div class="onboard-float-card">
+                <div class="onboard-float-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                </div>
+                <div>
+                  <strong>Cepat &amp; mudah</strong>
+                  <span>Siap dalam hitungan menit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="onboard-body">
+            <img src="assets/logo.png" alt="Bloom Bouquet Studio" class="onboard-logo">
+            <h2>Pesan dalam<br>hitungan menit</h2>
+            <p>Pilih buket favoritmu, bayar, lalu tunggu di rumah.</p>
+            <div class="onboard-indicators" aria-hidden="true">
+              <span class="ind active"></span><span class="ind"></span><span class="ind"></span>
+            </div>
+            <button class="btn-main" id="btnNext">Lanjut</button>
+          </div>
+        </section>
+
+        <!-- ============ 3. LOGIN ============ -->
+        <section class="app-screen screen-login" id="screen-login" data-route="login" aria-hidden="true">
+          <div class="login-head">
+            <img src="assets/logo.png" alt="Bloom Bouquet Studio" class="login-logo">
+            <p class="login-brand">Bloom Bouquet <span>Studio</span></p>
+            <h2 id="loginTitle">Masuk</h2>
+            <p class="login-sub" id="loginSub">Selamat datang kembali</p>
+          </div>
+          <form class="login-form" id="loginForm" novalidate>
+            <div class="avatar-editor">
+              <button type="button" class="avatar-preview" id="btnPickAvatar" aria-label="Pilih foto profil">
+                <img id="avatarPreview" alt="Pratinjau foto profil" hidden>
+                <span class="avatar-preview-placeholder" id="avatarPreviewFallback" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+                </span>
+              </button>
+              <div class="avatar-editor-info">
+                <strong>Foto profil</strong>
+                <span>Klik foto untuk memilih dari galeri.</span>
+                <button type="button" class="link-btn avatar-remove" id="btnRemoveAvatar" hidden>Hapus foto</button>
+              </div>
+              <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp" hidden>
+            </div>
+            <label class="field">
+              <span>Nama panggilan</span>
+              <div class="input-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+                <input type="text" id="loginName" placeholder="Nama kamu" autocomplete="given-name" maxlength="40">
+              </div>
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <div class="input-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v12H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                <input type="email" id="loginEmail" placeholder="nama@email.com" autocomplete="email" value="rina@bloom.com">
+              </div>
+            </label>
+            <label class="field">
+              <span>Kata sandi</span>
+              <div class="input-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+                <input type="password" id="loginPass" placeholder="Masukkan kata sandi" autocomplete="current-password" value="12345678">
+              </div>
+            </label>
+            <div class="login-row">
+              <button type="button" class="btn-text btn-text-sm" id="btnForgot">Lupa kata sandi?</button>
+            </div>
+            <button type="button" class="btn-main" id="btnLogin">Masuk</button>
+            <div class="divider"><span>atau</span></div>
+            <button type="button" class="btn-google" id="btnGoogle">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5c-.2 1.3-1 2.4-2.1 3.1v2.6h3.4c2-1.8 3-4.5 3-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6A6 6 0 0 1 5.9 12c0-.6.1-1.1.3-1.6V7.7H2.7A10 10 0 0 0 1.6 12c0 1.6.4 3.1 1.1 4.3l3.5-2.7z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.6l3-3A10 10 0 0 0 12 2 10 10 0 0 0 2.7 7.7l3.5 2.7c.8-2.5 3.1-4.5 5.8-4.5z"/></svg>
+              <span>Lanjut dengan Google</span>
+            </button>
+          </form>
+          <p class="login-register">Belum punya akun? <button type="button" class="link-btn" id="btnRegister">Daftar</button></p>
+        </section>
+
+        <!-- ============ 3b. DAFTAR ============ -->
+        <section class="app-screen screen-register" id="screen-register" data-route="register" aria-hidden="true">
+          <div class="login-head">
+            <img src="assets/logo.png" alt="Bloom Bouquet Studio" class="login-logo">
+            <p class="login-brand">Bloom Bouquet <span>Studio</span></p>
+            <h2>Daftar</h2>
+            <p class="login-sub">Buat akun untuk mulai memesan buket</p>
+          </div>
+          <form class="login-form" id="registerForm" novalidate>
+            <label class="field">
+              <span>Nama lengkap</span>
+              <div class="input-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+                <input type="text" id="regName" placeholder="Nama kamu" autocomplete="name" maxlength="40">
+              </div>
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <div class="input-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v12H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                <input type="email" id="regEmail" placeholder="nama@email.com" autocomplete="email">
+              </div>
+            </label>
+            <label class="field">
+              <span>Kata sandi</span>
+              <div class="input-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+                <input type="password" id="regPass" placeholder="Minimal 6 karakter" autocomplete="new-password">
+              </div>
+            </label>
+            <label class="field">
+              <span>Ulangi kata sandi</span>
+              <div class="input-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+                <input type="password" id="regPass2" placeholder="Ulangi kata sandi" autocomplete="new-password">
+              </div>
+            </label>
+            <label class="remember register-agree">
+              <input type="checkbox" id="regAgree">
+              <span>Saya setuju dengan syarat &amp; ketentuan Bloom Bouquet Studio.</span>
+            </label>
+            <button type="button" class="btn-main" id="btnRegisterSubmit">Daftar</button>
+            <div class="divider"><span>atau</span></div>
+            <button type="button" class="btn-google" id="btnGoogleRegister">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5c-.2 1.3-1 2.4-2.1 3.1v2.6h3.4c2-1.8 3-4.5 3-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6A6 6 0 0 1 5.9 12c0-.6.1-1.1.3-1.6V7.7H2.7A10 10 0 0 0 1.6 12c0 1.6.4 3.1 1.1 4.3l3.5-2.7z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.6l3-3A10 10 0 0 0 12 2 10 10 0 0 0 2.7 7.7l3.5 2.7c.8-2.5 3.1-4.5 5.8-4.5z"/></svg>
+              <span>Daftar dengan Google</span>
+            </button>
+          </form>
+          <p class="login-register">Sudah punya akun? <button type="button" class="link-btn" id="btnGoLogin">Masuk</button></p>
+        </section>
+
+        <!-- ============ 4. BERANDA ============ -->
+        <section class="app-screen screen-home" id="screen-home" data-route="home" aria-hidden="true">
+          <div class="home-scroll">
+          <div class="home-top">
+            <div class="home-greet">
+              <p class="home-hello">Halo, <span id="homeUserName">Rina</span> 👋</p>
+              <h2>Mau bucket <span class="accent">apa?</span></h2>
+            </div>
+            <div class="home-top-actions">
+              <button class="track-shortcut" id="btnHomeTrack" aria-label="Lacak pesanan">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+              </button>
+              <button class="avatar-btn" id="btnAvatar" aria-label="Buka profil">
+                <img id="avatarImg" alt="Foto profil pengguna" hidden>
+                <span class="avatar-fallback" id="avatarFallback" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+                </span>
+                <span class="avatar-camera" aria-hidden="true">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="search-bar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="homeSearch" placeholder="Cari bucket..." aria-label="Cari bucket">
+          </div>
+
+          <div class="promo-banner">
+            <div class="promo-copy">
+              <span class="promo-tag">Promo Spesial</span>
+              <h3>Diskon 20%</h3>
+              <p>Untuk pesanan buket pertamamu hari ini.</p>
+              <button class="btn-promo" id="btnPromo">Pesan sekarang</button>
+            </div>
+            <div class="promo-visual">
+              <img src="assets/flowers/promo.jpg" alt="Promo buket bunga">
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-block-head">
+              <h3>Kategori</h3>
+            </div>
+            <div class="category-chips" id="categoryChips">
+              <button class="chip active" data-cat="Semua">Semua</button>
+              <button class="chip" data-cat="Populer">Populer</button>
+              <button class="chip" data-cat="Romantis">Romantis</button>
+              <button class="chip" data-cat="Keluarga">Keluarga</button>
+              <button class="chip" data-cat="Wisuda">Wisuda</button>
+            </div>
+          </div>
+
+          <div class="section-block" id="catalogSection">
+            <div class="section-block-head">
+              <h3>Terlaris</h3>
+              <button class="link-btn" id="btnSeeAll">Lihat semua</button>
+            </div>
+            <div class="product-grid" id="productGrid">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+          </div>
+
+          <nav class="bottom-nav" aria-label="Navigasi aplikasi">
+            <button class="bnav-item active" data-nav="home">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+              <span>Beranda</span>
+            </button>
+            <button class="bnav-item" data-nav="catalog">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <span>Katalog</span>
+            </button>
+            <button class="bnav-item bnav-cart" data-nav="cart">
+              <span class="bnav-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-13z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
+                <span class="bnav-badge" id="navCartBadge">0</span>
+              </span>
+              <span>Keranjang</span>
+            </button>
+            <button class="bnav-item" data-nav="profile">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+              <span>Profil</span>
+            </button>
+          </nav>
+        </section>
+
+        <!-- ============ 5. DETAIL PRODUK ============ -->
+        <section class="app-screen screen-detail" id="screen-detail" data-route="detail" aria-hidden="true">
+          <div class="detail-media">
+            <img id="detailImg" src="assets/flowers/family.jpg" alt="Buket Keluarga" class="detail-img">
+            <div class="detail-topbar">
+              <button class="circle-btn" id="btnDetailBack" aria-label="Kembali ke beranda">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button class="circle-btn" id="btnFav" aria-label="Simpan ke favorit">
+                <svg id="favIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.6a4.5 4.5 0 0 0-7.8-3L12 6.6l-1-1a4.5 4.5 0 0 0-7.8 3c0 1.3.5 2.5 1.4 3.4L12 19.4l7.4-7.4c.9-.9 1.4-2.1 1.4-3.4z"/></svg>
+              </button>
+            </div>
+            <div class="detail-photo-dots" aria-hidden="true">
+              <span class="active"></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="detail-body">
+            <div class="detail-handle"></div>
+            <div class="detail-cat" id="detailCat">Keluarga</div>
+            <div class="detail-title-row">
+              <h2 id="detailName">Buket Keluarga</h2>
+              <div class="rating-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#F2B84B" aria-hidden="true"><path d="M12 3.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 10.3l6.5-.9L12 3.5z"/></svg>
+                <span id="detailRating">4.9</span>
+                <span class="rating-muted" id="detailReviews">(96 ulasan)</span>
+              </div>
+            </div>
+            <p class="detail-desc" id="detailDesc">Buket hangat dengan perpaduan bunga segar, cocok untuk hadiah keluarga tercinta. Dirangkai cantik dengan wrapping premium dan pita elegan.</p>
+            <div class="detail-perks">
+              <div class="perk"><span class="perk-icon">🌷</span><span>Bunga segar</span></div>
+              <div class="perk"><span class="perk-icon">💌</span><span>Kartu ucapan</span></div>
+              <div class="perk"><span class="perk-icon">⚡</span><span>Same day</span></div>
+            </div>
+            <div class="detail-footer">
+              <div class="detail-price-wrap">
+                <span class="detail-price-label">Harga</span>
+                <span class="detail-price" id="detailPrice">Rp89.000</span>
+              </div>
+              <button class="btn-main btn-add-cart" id="btnAddToCart">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-13z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
+                <span>Tambah ke keranjang</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ 6. KERANJANG ============ -->
+        <section class="app-screen screen-cart" id="screen-cart" data-route="cart" aria-hidden="true">
+          <div class="screen-header">
+            <button class="circle-btn circle-btn-soft" id="btnCartBack" aria-label="Kembali ke beranda">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <h2>Keranjang</h2>
+            <span class="cart-count-pill" id="cartCountPill">0 item</span>
+          </div>
+
+          <div class="cart-items" id="cartItems">
+            <!-- rendered by JS -->
+          </div>
+
+          <div class="promo-code-box">
+            <div class="promo-code-input">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M15 22v-4a3 3 0 0 0-6 0v4"/><path d="M2 12l10-9 10 9"/></svg>
+              <input type="text" id="promoInput" placeholder="Kode promo (mis. BLOOM20)" aria-label="Kode promo">
+            </div>
+            <button class="btn-apply" id="btnApplyPromo">Pakai</button>
+          </div>
+          <div class="promo-chips" id="promoChips"></div>
+          <p class="promo-status" id="promoStatus" hidden></p>
+
+          <div class="cart-summary">
+            <div class="sum-row">
+              <span>Subtotal</span>
+              <span id="cartSubtotal">Rp0</span>
+            </div>
+            <div class="sum-row">
+              <span>Ongkos kirim</span>
+              <span id="cartShipping">Rp10.000</span>
+            </div>
+            <div class="sum-row sum-discount" id="discountRow">
+              <span>Diskon</span>
+              <span id="cartDiscount">-Rp0</span>
+            </div>
+            <div class="sum-divider"></div>
+            <div class="sum-row sum-total">
+              <span>Total</span>
+              <span id="cartTotal">Rp0</span>
+            </div>
+          </div>
+
+          <div class="cart-bottom">
+            <button class="btn-main" id="btnToCheckout">Checkout</button>
+          </div>
+        </section>
+
+        <!-- ============ 7. CHECKOUT ============ -->
+        <section class="app-screen screen-checkout" id="screen-checkout" data-route="checkout" aria-hidden="true">
+          <div class="screen-header">
+            <button class="circle-btn circle-btn-soft" id="btnCheckoutBack" aria-label="Kembali ke keranjang">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <h2>Checkout</h2>
+            <span class="header-spacer"></span>
+          </div>
+
+          <div class="checkout-scroll">
+            <div class="co-section">
+              <div class="co-section-head">
+                <h3>Alamat pengiriman</h3>
+                <button class="link-btn" id="btnEditAddress">Ganti alamat</button>
+              </div>
+              <div class="address-card" id="addressCard">
+                <div class="address-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-5.4 7-11.2A7 7 0 0 0 5 10.8C5 16.6 12 22 12 22z"/><circle cx="12" cy="10" r="2.7"/></svg>
+                </div>
+                <div class="address-body">
+                  <p class="address-name"><span id="addressUserName">Rina Amelia</span> <span class="address-badge" id="addressLabel">Rumah</span></p>
+                  <p class="address-phone" id="addressPhone">0812-3456-7890</p>
+                  <p class="address-text" id="addressText">Jl. Melati No. 12, Bogor Tengah, Jawa Barat, 16122</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="co-section">
+              <div class="co-section-head">
+                <h3>Metode pengambilan</h3>
+              </div>
+              <div class="option-cards">
+                <label class="option-card selected" data-delivery="Diantar" data-fee="10000">
+                  <input type="radio" name="delivery" value="Diantar" checked>
+                  <span class="option-radio"></span>
+                  <div class="option-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>
+                  </div>
+                  <div class="option-body">
+                    <span class="option-title">Diantar</span>
+                    <span class="option-sub">Kurir mengantar ke alamatmu</span>
+                  </div>
+                  <span class="option-meta">+Rp10.000</span>
+                </label>
+                <label class="option-card" data-delivery="Ambil sendiri" data-fee="0">
+                  <input type="radio" name="delivery" value="Ambil sendiri">
+                  <span class="option-radio"></span>
+                  <div class="option-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9l1-4h16l1 4"/><path d="M3 9v10h18V9"/><path d="M9 22V12h6v10"/></svg>
+                  </div>
+                  <div class="option-body">
+                    <span class="option-title">Ambil sendiri</span>
+                    <span class="option-sub">Ambil di studio kami</span>
+                  </div>
+                  <span class="option-meta free">Gratis</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="co-section">
+              <div class="co-section-head">
+                <h3>Metode pembayaran</h3>
+              </div>
+              <div class="option-cards">
+                <label class="option-card selected" data-pay="QRIS">
+                  <input type="radio" name="payment" value="QRIS" checked>
+                  <span class="option-radio"></span>
+                  <div class="option-icon pay-icon qris">QR</div>
+                  <div class="option-body">
+                    <span class="option-title">QRIS</span>
+                    <span class="option-sub">Scan &amp; bayar instan</span>
+                  </div>
+                </label>
+                <label class="option-card" data-pay="Transfer bank">
+                  <input type="radio" name="payment" value="Transfer bank">
+                  <span class="option-radio"></span>
+                  <div class="option-icon pay-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10l9-7 9 7"/><path d="M4 10h16v9H4z"/><path d="M8 14v2M12 14v2M16 14v2"/></svg>
+                  </div>
+                  <div class="option-body">
+                    <span class="option-title">Transfer bank</span>
+                    <span class="option-sub">BCA, BRI, Mandiri</span>
+                  </div>
+                </label>
+                <label class="option-card" data-pay="Bayar di tempat">
+                  <input type="radio" name="payment" value="Bayar di tempat">
+                  <span class="option-radio"></span>
+                  <div class="option-icon pay-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  </div>
+                  <div class="option-body">
+                    <span class="option-title">Bayar di tempat</span>
+                    <span class="option-sub">COD / tunai saat terima</span>
+                  </div>
+                </label>
+              </div>
+              <div class="payment-peek" id="paymentPeek"></div>
+            </div>
+
+            <div class="co-section">
+              <div class="co-section-head">
+                <h3>Kode promo</h3>
+              </div>
+              <div class="promo-code-box">
+                <div class="promo-code-input">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M15 22v-4a3 3 0 0 0-6 0v4"/><path d="M2 12l10-9 10 9"/></svg>
+                  <input type="text" id="checkoutPromoInput" placeholder="Kode promo" aria-label="Kode promo di checkout">
+                </div>
+                <button class="btn-apply" id="btnCheckoutPromo">Pakai</button>
+              </div>
+              <div class="promo-chips" id="checkoutPromoChips"></div>
+              <p class="promo-status" id="checkoutPromoStatus" hidden></p>
+            </div>
+
+            <div class="co-section co-total">
+              <div class="sum-row">
+                <span>Subtotal</span>
+                <span id="coSubtotal">Rp0</span>
+              </div>
+              <div class="sum-row">
+                <span>Ongkos kirim</span>
+                <span id="coShipping">Rp10.000</span>
+              </div>
+              <div class="sum-row sum-discount" id="coDiscountRow">
+                <span>Diskon</span>
+                <span id="coDiscount">-Rp0</span>
+              </div>
+              <div class="sum-divider"></div>
+              <div class="sum-row sum-total">
+                <span>Total pembayaran</span>
+                <span class="total-accent" id="coTotal">Rp0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-bottom">
+            <button class="btn-main" id="btnPay">Bayar sekarang</button>
+          </div>
+        </section>
+
+        <!-- ============ 8. PESANAN BERHASIL ============ -->
+        <section class="app-screen screen-success" id="screen-success" data-route="success" aria-hidden="true">
+          <div class="success-top">
+            <div class="success-confetti" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="success-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h2>Pesanan diterima!</h2>
+            <p class="success-sub" id="successSub">Terima kasih, pesananmu sedang kami proses.</p>
+            <div class="order-id-card">
+              <span class="order-id-label">Nomor pesanan</span>
+              <span class="order-id-value" id="successOrderId">#BB-24061</span>
+            </div>
+          </div>
+
+          <div class="tracking-card">
+            <div class="tracking-head">
+              <h3>Status pesanan</h3>
+              <span class="tracking-eta" id="trackingEta">Estimasi hari ini</span>
+            </div>
+            <ul class="timeline" id="timeline">
+              <li class="timeline-item done">
+                <div class="timeline-dot">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+                <div class="timeline-content">
+                  <p class="timeline-title">Pembayaran berhasil</p>
+                  <p class="timeline-desc">Pembayaranmu sudah kami terima.</p>
+                  <p class="timeline-time" id="timePaid">Baru saja</p>
+                </div>
+              </li>
+              <li class="timeline-item active">
+                <div class="timeline-dot"><span class="dot-pulse"></span></div>
+                <div class="timeline-content">
+                  <p class="timeline-title">Sedang dirangkai</p>
+                  <p class="timeline-desc">Buketmu sedang disiapkan dengan cinta.</p>
+                  <p class="timeline-time" id="timeArranged">Sedang diproses</p>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <p class="timeline-title">Diantar kurir</p>
+                  <p class="timeline-desc">Kurir akan mengantar ke alamat tujuan.</p>
+                  <p class="timeline-time" id="timeDelivery">-</p>
+                </div>
+              </li>
+              <li class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <p class="timeline-title">Sampai alamat</p>
+                  <p class="timeline-desc">Buket diterima dengan selamat.</p>
+                  <p class="timeline-time" id="timeArrived">-</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="success-actions">
+            <button class="btn-main" id="btnTrack">Lacak pesanan</button>
+            <button class="btn-secondary" id="btnBackHome">Kembali ke beranda</button>
+          </div>
+        </section>
+
+        <!-- ============ 9. LACAK PESANAN ============ -->
+        <section class="app-screen screen-track" id="screen-track" data-route="track" aria-hidden="true">
+          <div class="screen-header">
+            <button class="circle-btn circle-btn-soft" id="btnTrackBack" aria-label="Kembali ke beranda">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <h2>Lacak pesanan</h2>
+            <span class="header-spacer"></span>
+          </div>
+
+          <div class="track-scroll">
+            <div class="track-search">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="text" id="trackSearchInput" placeholder="Cari nomor pesanan, mis. BB-24061" maxlength="16" aria-label="Nomor pesanan">
+              <button type="button" class="track-search-btn" id="btnTrackSearch">Cari</button>
+            </div>
+
+            <div class="track-empty" id="trackEmpty" hidden>
+              <div class="track-empty-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+              </div>
+              <h3>Belum ada pesanan</h3>
+              <p>Setelah checkout, pesananmu bisa dilacak di sini kapan saja.</p>
+              <button type="button" class="btn-main" id="btnTrackStart">Pesan buket</button>
+            </div>
+
+            <div id="trackBody">
+              <div class="track-summary">
+                <div class="track-summary-head">
+                  <div>
+                    <span class="track-label">Nomor pesanan</span>
+                    <strong class="track-order-id" id="trackOrderId">#BB-24061</strong>
+                  </div>
+                  <span class="track-status-pill" id="trackStatusPill" data-stage="1">Sedang dirangkai</span>
+                </div>
+                <div class="track-meta">
+                  <div><span>Dipesan</span><strong id="trackDate">-</strong></div>
+                  <div><span>Pembayaran</span><strong id="trackPayment">-</strong></div>
+                  <div><span>Total</span><strong id="trackTotal">Rp0</strong></div>
+                </div>
+              </div>
+
+              <div class="tracking-card">
+                <div class="tracking-head">
+                  <h3>Status pesanan</h3>
+                  <span class="tracking-eta" id="trackEta">Estimasi hari ini</span>
+                </div>
+                <ul class="timeline" id="trackTimeline"></ul>
+                <button type="button" class="btn-main track-advance" id="btnAdvanceStatus">Perbarui status</button>
+                <p class="track-hint">Status bertambah seperti update dari florist. Kamu juga bisa memajukannya untuk mencoba alurnya.</p>
+              </div>
+
+              <div class="track-detail-card">
+                <div class="co-section-head">
+                  <h3>Detail pengiriman</h3>
+                </div>
+                <p class="track-detail-name"><strong id="trackCustomer">-</strong><span id="trackAddressLabel">-</span></p>
+                <p class="track-detail-text" id="trackAddressText">-</p>
+                <div class="sum-divider"></div>
+                <p class="track-detail-text" id="trackItems">-</p>
+                <button type="button" class="btn-secondary" id="btnTrackReorder">Pesan lagi</button>
+              </div>
+
+              <div class="track-history">
+                <div class="co-section-head">
+                  <h3>Riwayat pesanan</h3>
+                </div>
+                <div class="track-history-list" id="trackOrderList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="modal-backdrop" id="addressModal" hidden>
+          <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="addressTitle">
+            <button type="button" class="modal-close" id="btnAddressClose" aria-label="Tutup">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <h3 id="addressTitle">Alamat pengiriman</h3>
+            <p class="sheet-desc">Pilih alamat yang ingin dipakai atau tambah alamat baru.</p>
+            <div class="address-list" id="addressList"></div>
+            <button type="button" class="btn-secondary btn-add-address" id="btnAddAddress">+ Tambah alamat baru</button>
+            <form class="address-form" id="addressForm" novalidate hidden>
+              <input type="hidden" id="addrId">
+              <div class="address-form-grid">
+                <label class="field field-compact">
+                  <span>Label alamat</span>
+                  <input type="text" id="addrLabel" placeholder="Rumah / Kantor" maxlength="20">
+                </label>
+                <label class="field field-compact">
+                  <span>Nama penerima</span>
+                  <input type="text" id="addrName" placeholder="Nama penerima" maxlength="40" autocomplete="name">
+                </label>
+              </div>
+              <label class="field field-compact">
+                <span>Nomor HP</span>
+                <input type="tel" id="addrPhone" placeholder="0812-xxxx-xxxx" maxlength="20" autocomplete="tel">
+              </label>
+              <label class="field field-compact">
+                <span>Alamat lengkap</span>
+                <textarea id="addrStreet" rows="2" placeholder="Nama jalan, nomor rumah, patokan"></textarea>
+              </label>
+              <div class="address-form-grid">
+                <label class="field field-compact">
+                  <span>Kota</span>
+                  <input type="text" id="addrCity" placeholder="Kota Bogor" maxlength="40">
+                </label>
+                <label class="field field-compact">
+                  <span>Kode pos</span>
+                  <input type="text" id="addrPostal" placeholder="16122" inputmode="numeric" maxlength="5">
+                </label>
+              </div>
+              <div class="address-form-actions">
+                <button type="submit" class="btn-main" id="btnSaveAddress">Simpan alamat</button>
+                <button type="button" class="btn-text" id="btnCancelAddress">Batal</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="modal-backdrop" id="paymentModal" hidden>
+          <div class="sheet-card payment-card" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+            <button type="button" class="modal-close" id="btnPaymentClose" aria-label="Tutup">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <div class="payment-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+            </div>
+            <h3 id="paymentTitle">Pembayaran</h3>
+            <p class="sheet-desc" id="paymentDesc">Selesaikan pembayaran untuk pesananmu.</p>
+            <div id="paymentContent"></div>
+            <div class="payment-actions">
+              <button type="button" class="btn-main" id="btnConfirmPayment">Saya sudah bayar</button>
+              <button type="button" class="btn-text" id="btnPaymentCancel">Batal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-backdrop" id="googleModal" hidden>
+          <div class="google-card" role="dialog" aria-modal="true" aria-labelledby="googleTitle">
+            <button type="button" class="modal-close" id="btnGoogleClose" aria-label="Tutup">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <div class="google-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5c-.2 1.3-1 2.4-2.1 3.1v2.6h3.4c2-1.8 3-4.5 3-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6A6 6 0 0 1 5.9 12c0-.6.1-1.1.3-1.6V7.7H2.7A10 10 0 0 0 1.6 12c0 1.6.4 3.1 1.1 4.3l3.5-2.7z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.6l3-3A10 10 0 0 0 12 2 10 10 0 0 0 2.7 7.7l3.5 2.7c.8-2.5 3.1-4.5 5.8-4.5z"/></svg>
+            </div>
+            <h3 id="googleTitle">Lanjutkan dengan Google</h3>
+            <p class="google-desc">Pilih akun Google yang ingin dipakai di Bloom Bouquet Studio.</p>
+            <div class="google-account-list" id="googleAccountList" hidden></div>
+            <form class="google-form" id="googleForm" novalidate>
+              <label class="field">
+                <span>Nama akun Google</span>
+                <div class="input-wrap">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+                  <input type="text" id="googleName" placeholder="Nama kamu" autocomplete="name" maxlength="40">
+                </div>
+              </label>
+              <label class="field">
+                <span>Email Google</span>
+                <div class="input-wrap">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v12H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                  <input type="email" id="googleEmail" placeholder="nama@gmail.com" autocomplete="email">
+                </div>
+              </label>
+              <button type="button" class="btn-main" id="btnGoogleContinue">Lanjutkan</button>
+            </form>
+            <p class="google-note">Login Google disimulasikan di browser ini. Tidak ada data yang dikirim ke server.</p>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-footer-inner">
+      <div class="footer-left">
+        <img src="assets/logo.png" alt="Bloom Bouquet Studio" class="footer-logo">
+        <div>
+          <p class="footer-name">Bloom Bouquet Studio</p>
+          <p class="footer-copy">Buket cantik untuk setiap momen istimewa.</p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <a href="#/home">Beranda</a>
+        <a href="#/cart">Keranjang</a>
+        <a href="prototype.html">Desain</a>
+        <a href="admin.html">Admin</a>
+        <span class="footer-dot">•</span>
+        <span>© 2026 Bloom Bouquet Studio</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
+</body>
+</html>

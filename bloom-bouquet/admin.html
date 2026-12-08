@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Bloom Bouquet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/admin.css?v=16">
+</head>
+<body class="admin-body">
+  <header class="site-header scrolled">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">BB</span>
+        <span class="brand-text">
+          <span class="brand-name">BLOOM <span>BOUQUET</span></span>
+          <span class="brand-tag">Admin Panel</span>
+        </span>
+      </a>
+      <div class="admin-nav-right">
+        <span class="admin-badge">Admin</span>
+        <a href="index.html" class="btn btn-ghost btn-sm">Lihat Toko</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <div class="section-head section-head-row admin-head">
+        <div>
+          <p class="eyebrow">Kelola Produk</p>
+          <h1>Manajemen Buket</h1>
+          <p>Tambah, edit, atau hapus buket. Data tersimpan di LocalStorage browser.</p>
+        </div>
+        <button class="btn btn-primary" id="addProductBtn">+ Tambah Buket</button>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card"><strong id="statTotal">0</strong><span>Total Produk</span></div>
+        <div class="stat-card"><strong id="statCategories">0</strong><span>Kategori</span></div>
+        <div class="stat-card"><strong id="statAvg">Rp 0</strong><span>Rata-rata Harga</span></div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Kategori</th>
+              <th>Harga</th>
+              <th>Badge</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+        <div class="empty-state hidden" id="adminEmpty">Belum ada produk. Klik "Tambah Buket" untuk mulai.</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="productModalTitle">Tambah Buket</h3>
+        <button class="icon-btn" id="closeProductModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="productForm" class="checkout-form">
+        <input type="hidden" name="id" id="productId">
+        <label class="field">
+          <span>Nama Buket</span>
+          <input type="text" name="name" id="productName" required placeholder="Contoh: Buket Keluarga">
+        </label>
+        <div class="form-grid">
+          <label class="field">
+            <span>Kategori</span>
+            <input type="text" name="category" id="productCategory" required placeholder="Romantis / Wisuda / ..." list="categoryList">
+            <datalist id="categoryList"></datalist>
+          </label>
+          <label class="field">
+            <span>Harga (Rp)</span>
+            <input type="number" name="price" id="productPrice" required min="0" step="1000" placeholder="89000">
+          </label>
+        </div>
+        <label class="field">
+          <span>URL Gambar</span>
+          <input type="url" name="image" id="productImage" required placeholder="https://...">
+        </label>
+        <label class="field">
+          <span>Deskripsi</span>
+          <textarea name="description" id="productDescription" rows="3" required placeholder="Deskripsi singkat buket..."></textarea>
+        </label>
+        <label class="field">
+          <span>Badge (opsional)</span>
+          <input type="text" name="badge" id="productBadge" placeholder="Favorit / Baru / Premium">
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="cancelProductBtn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-panel modal-sm">
+      <div class="modal-head">
+        <h3>Hapus Produk</h3>
+        <button class="icon-btn" id="closeConfirmModal" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="confirm-text">Yakin ingin menghapus buket ini? Data akan dihapus dari LocalStorage.</p>
+      <div class="form-actions">
+        <button class="btn btn-ghost" id="cancelDeleteBtn">Batal</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js?v=16"></script>
+  <script src="js/admin.js?v=16"></script>
+</body>
+</html>
